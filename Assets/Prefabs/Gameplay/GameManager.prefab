@@ -1,0 +1,183 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2143661633343837840
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2202546469930113230}
+  - component: {fileID: 2747847217344782718}
+  - component: {fileID: 5820020977847931648}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2202546469930113230
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2143661633343837840}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2747847217344782718
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2143661633343837840}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1552182283, guid: e725a070cec140c4caffb81624c8c787, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Fusion.Runtime.dll::Fusion.NetworkObject
+  SortKey: 1359838358
+  SendPriority: 1
+  EnableInterpolation: 1
+  Flags: 262146
+  NestedObjects: []
+  NetworkedBehaviours:
+  - {fileID: 5820020977847931648}
+  ForceRemoteRenderTimeframe: 0
+--- !u!114 &5820020977847931648
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2143661633343837840}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8207abdfe37b66245901933af799e628, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WaveManager
+  waves:
+  - name: Wave 1 - Slimes
+    enemies:
+    - prefab:
+        RawGuidValue: 9929ece47ba02124693ce5803def20a2l
+      count: 6
+      healthMultiplier: 1
+      speedMultiplier: 1
+      damageMultiplier: 1
+    spawnInterval: 1.1
+    maxAlive: 4
+    intermission: 5
+    healPercent: 0.15
+  - name: Wave 2 - Slimes & Skeletons
+    enemies:
+    - prefab:
+        RawGuidValue: 9929ece47ba02124693ce5803def20a2l
+      count: 6
+      healthMultiplier: 1.1
+      speedMultiplier: 1
+      damageMultiplier: 1
+    - prefab:
+        RawGuidValue: 9de54249d7b46b24fafa8723b94bdb3fl
+      count: 3
+      healthMultiplier: 1.1
+      speedMultiplier: 1
+      damageMultiplier: 1
+    spawnInterval: 1
+    maxAlive: 5
+    intermission: 5
+    healPercent: 0.2
+  - name: Wave 3 - Skeletons & Bats
+    enemies:
+    - prefab:
+        RawGuidValue: 9de54249d7b46b24fafa8723b94bdb3fl
+      count: 6
+      healthMultiplier: 1.25
+      speedMultiplier: 1.05
+      damageMultiplier: 1.1
+    - prefab:
+        RawGuidValue: 327d8d976e1c32a47bff9ecedbf10d4al
+      count: 4
+      healthMultiplier: 1.2
+      speedMultiplier: 1.05
+      damageMultiplier: 1.1
+    spawnInterval: 0.9
+    maxAlive: 6
+    intermission: 5
+    healPercent: 0.2
+  - name: Wave 4 - Mixed Swarm
+    enemies:
+    - prefab:
+        RawGuidValue: 9929ece47ba02124693ce5803def20a2l
+      count: 6
+      healthMultiplier: 1.4
+      speedMultiplier: 1.1
+      damageMultiplier: 1.2
+    - prefab:
+        RawGuidValue: 9de54249d7b46b24fafa8723b94bdb3fl
+      count: 5
+      healthMultiplier: 1.4
+      speedMultiplier: 1.1
+      damageMultiplier: 1.2
+    - prefab:
+        RawGuidValue: 327d8d976e1c32a47bff9ecedbf10d4al
+      count: 5
+      healthMultiplier: 1.35
+      speedMultiplier: 1.1
+      damageMultiplier: 1.2
+    spawnInterval: 0.8
+    maxAlive: 7
+    intermission: 6
+    healPercent: 0.25
+  - name: Wave 5 - The Dragon
+    enemies:
+    - prefab:
+        RawGuidValue: f680dc668ad036342a8d712f5382a81dl
+      count: 1
+      healthMultiplier: 1.6
+      speedMultiplier: 1.15
+      damageMultiplier: 1.3
+    - prefab:
+        RawGuidValue: 9de54249d7b46b24fafa8723b94bdb3fl
+      count: 6
+      healthMultiplier: 1.6
+      speedMultiplier: 1.15
+      damageMultiplier: 1.3
+    - prefab:
+        RawGuidValue: 327d8d976e1c32a47bff9ecedbf10d4al
+      count: 6
+      healthMultiplier: 1.55
+      speedMultiplier: 1.15
+      damageMultiplier: 1.3
+    spawnInterval: 0.8
+    maxAlive: 8
+    intermission: 0
+    healPercent: 0.3
+  arenaCenter: {x: 0, y: 0, z: 0}
+  spawnOffsets:
+  - {x: 0, y: 0, z: 45}
+  - {x: 0, y: 0, z: -45}
+  - {x: 45, y: 0, z: 0}
+  - {x: -45, y: 0, z: 0}
+  spawnJitter: 5
+  firstWaveDelay: 6
+  soloStartDelay: 25
+  _CurrentWave: 0
+  _EnemiesAlive: 0
+  _EnemiesRemaining: 0
+  _AlivePlayers: 0
+  _Countdown: 0
+  _ArenaProgress: 0
+  _GameOver:
+    RawValue: 0
+  _Victory:
+    RawValue: 0
