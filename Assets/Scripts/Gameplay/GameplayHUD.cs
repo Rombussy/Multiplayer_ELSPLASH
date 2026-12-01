@@ -92,6 +92,7 @@ public class GameplayHUD : MonoBehaviour
 
         text.raycastTarget = false;
         text.text = string.Empty;
+        textObject.AddComponent<TextBackground>();
         ammoText = text;
     }
 
