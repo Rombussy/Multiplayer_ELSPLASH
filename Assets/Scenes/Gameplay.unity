@@ -3726,6 +3726,84 @@ Transform:
   - {fileID: 1225127146}
   m_Father: {fileID: 657178451}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &622104559
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 622104562}
+  - component: {fileID: 622104561}
+  - component: {fileID: 622104560}
+  m_Layer: 0
+  m_Name: GameplayVFXManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &622104560
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 622104559}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1552182283, guid: e725a070cec140c4caffb81624c8c787, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Fusion.Runtime.dll::Fusion.NetworkObject
+  SortKey: 1503106032
+  SendPriority: 1
+  EnableInterpolation: 1
+  Flags: 262146
+  NestedObjects: []
+  NetworkedBehaviours:
+  - {fileID: 622104561}
+  ForceRemoteRenderTimeframe: 0
+--- !u!114 &622104561
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 622104559}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2b89f17aa3f7e7488dda9d4de70b7f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VFXManager
+  entries:
+  - type: 2
+    prefab: {fileID: 2503565876586380520, guid: 5b7c24704629e0446b92ea539a644445, type: 3}
+    prewarm: 0
+    clips: []
+    volume: 0.3
+    pitchRange: {x: 0, y: 0}
+  - type: 3
+    prefab: {fileID: 2503565876586380520, guid: 16e532b7a9f986a489a17b4ef356a262, type: 3}
+    prewarm: 0
+    clips: []
+    volume: 0.3
+    pitchRange: {x: 0, y: 0}
+--- !u!4 &622104562
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 622104559}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 6.71704, y: 0, z: 9.41188}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &631647730
 GameObject:
   m_ObjectHideFlags: 0
@@ -13308,3 +13386,4 @@ SceneRoots:
   - {fileID: 1676668324}
   - {fileID: 240498065}
   - {fileID: 1569936773}
+  - {fileID: 622104562}

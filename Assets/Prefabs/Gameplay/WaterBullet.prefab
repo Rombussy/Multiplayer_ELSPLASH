@@ -173,3 +173,4 @@ MonoBehaviour:
   hitLayers:
     serializedVersion: 2
     m_Bits: 4294967295
+  waterHit: {fileID: 2494388289895430192, guid: 5b7c24704629e0446b92ea539a644445, type: 3}
