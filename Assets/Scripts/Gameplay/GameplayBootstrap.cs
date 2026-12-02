@@ -207,6 +207,8 @@ public class GameplayBootstrap : MonoBehaviour, INetworkRunnerCallbacks
             runner.Shutdown(destroyGameObject: true);
 
         SceneManager.LoadScene(GameplayLauncher.MenuSceneName);
+        // SceneManager.LoadScene("MainMenu");
+
     }
 
     private void OnDestroy()

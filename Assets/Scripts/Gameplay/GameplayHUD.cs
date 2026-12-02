@@ -255,5 +255,6 @@ public class GameplayHUD : MonoBehaviour
             GameplayBootstrap.Instance.ReturnToMenu();
         else
             SceneManager.LoadScene(GameplayLauncher.MenuSceneName);
+            // SceneManager.LoadScene("MainMenu");
     }
 }

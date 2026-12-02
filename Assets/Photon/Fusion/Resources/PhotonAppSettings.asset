@@ -29,7 +29,7 @@ MonoBehaviour:
     EnableProtocolFallback: 1
     AuthMode: 2
     EnableLobbyStatistics: 0
-    NetworkLogging: 1
-    ClientLogging: 1
+    NetworkLogging: 3
+    ClientLogging: 3
     encryptionMode: 0
     emptyRoomTtl: 0

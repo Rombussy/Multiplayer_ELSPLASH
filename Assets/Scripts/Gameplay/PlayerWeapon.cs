@@ -8,8 +8,10 @@ public class PlayerWeapon : NetworkBehaviour
     [Header("VFX / SFX")]
     public ParticleSystem muzzleFlash;  // child of the muzzle, Looping OFF, Play On Awake OFF
     public AudioSource muzzleAudio;
+    public AudioSource reloadAudio;
     public AudioClip rifleShot;
     public AudioClip shotgunShot;
+    public AudioClip reloadClip;
     [Networked] private int FireCount { get; set; }
     private ChangeDetector changes;
 
@@ -94,6 +96,13 @@ public class PlayerWeapon : NetworkBehaviour
                     muzzleFlash.Play();
 
                 PlayShotSound();
+            }
+            else if (change == nameof(Reloading))
+            {
+                if (Reloading)
+                    PlayReloadSound();
+                else
+                    StopReloadSound();
             }
         }
     }
@@ -223,5 +232,19 @@ public class PlayerWeapon : NetworkBehaviour
 
         muzzleAudio.pitch = Random.Range(0.95f, 1.05f); // tiny variation so it doesn't sound robotic
         muzzleAudio.PlayOneShot(clip);
+    }
+    private void PlayReloadSound()
+    {
+        if (reloadAudio == null || reloadClip == null) return;
+
+        reloadAudio.clip = reloadClip;
+        reloadAudio.Play();
+    }
+
+    private void StopReloadSound()
+    {
+        // Reload got interrupted (player died, etc.), so cut the sound
+        if (reloadAudio != null && reloadAudio.isPlaying)
+            reloadAudio.Stop();
     }
 }
