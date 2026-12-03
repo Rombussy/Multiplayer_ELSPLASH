@@ -9,8 +9,9 @@ public class MainMenuTrack : MonoBehaviour
         MusicManager.Instance.Request(this,MenuTrack,MusicPriority.Ambient);
     }
 
-    public void ReleaseTrack()
+    void OnDestroy()
     {
+        if(MusicManager.Instance == null) return;
         MusicManager.Instance.Release(this);
     }
 }
