@@ -5,6 +5,16 @@ public class PlayerWeapon : NetworkBehaviour
 {
     public static PlayerWeapon Local { get; private set; }
 
+    [Header("VFX / SFX")]
+    public ParticleSystem muzzleFlash;  // child of the muzzle, Looping OFF, Play On Awake OFF
+    public AudioSource muzzleAudio;
+    public AudioSource reloadAudio;
+    public AudioClip rifleShot;
+    public AudioClip shotgunShot;
+    public AudioClip reloadClip;
+    [Networked] private int FireCount { get; set; }
+    private ChangeDetector changes;
+
     [Header("Weapon")]
     public GameRole role = GameRole.Rifle;
 
@@ -64,6 +74,8 @@ public class PlayerWeapon : NetworkBehaviour
 
     public override void Spawned()
     {
+        changes = GetChangeDetector(ChangeDetector.Source.SimulationState);
+
         if (Object.HasInputAuthority)
             Local = this;
 
@@ -71,6 +83,27 @@ public class PlayerWeapon : NetworkBehaviour
         {
             Ammo = magazineSize;
             Reserve = Mathf.Max(0, startingReserve);
+        }
+    }
+
+    public override void Render()
+    {
+        foreach (var change in changes.DetectChanges(this))
+        {
+            if (change == nameof(FireCount))
+            {
+                if (muzzleFlash != null)
+                    muzzleFlash.Play();
+
+                PlayShotSound();
+            }
+            else if (change == nameof(Reloading))
+            {
+                if (Reloading)
+                    PlayReloadSound();
+                else
+                    StopReloadSound();
+            }
         }
     }
 
@@ -163,6 +196,8 @@ public class PlayerWeapon : NetworkBehaviour
 
             SpawnBullet(muzzlePosition, direction, damage, range);
         }
+
+        FireCount++; // after the loop, once per shot
     }
 
     private void SpawnBullet(Vector3 position, Vector3 direction, float damage, float range)
@@ -186,5 +221,30 @@ public class PlayerWeapon : NetworkBehaviour
         bullet.damage = damage;
         bullet.maxDistance = range;
         bullet.speed = bulletSpeed;
+    }
+
+    private void PlayShotSound()
+    {
+        if (muzzleAudio == null) return;
+
+        AudioClip clip = role == GameRole.Shotgun ? shotgunShot : rifleShot;
+        if (clip == null) return;
+
+        muzzleAudio.pitch = Random.Range(0.95f, 1.05f); // tiny variation so it doesn't sound robotic
+        muzzleAudio.PlayOneShot(clip);
+    }
+    private void PlayReloadSound()
+    {
+        if (reloadAudio == null || reloadClip == null) return;
+
+        reloadAudio.clip = reloadClip;
+        reloadAudio.Play();
+    }
+
+    private void StopReloadSound()
+    {
+        // Reload got interrupted (player died, etc.), so cut the sound
+        if (reloadAudio != null && reloadAudio.isPlaying)
+            reloadAudio.Stop();
     }
 }

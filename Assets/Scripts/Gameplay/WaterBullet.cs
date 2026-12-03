@@ -34,7 +34,15 @@ public class WaterBullet : NetworkBehaviour
 
             IDamageable target = hit.collider.GetComponentInParent<IDamageable>();
             if (target != null)
+            {
                 target.TakeDamage(damage);
+                VFXManager.Instance.Play(VFXType.EnemyHit,hit.point,Quaternion.LookRotation(hit.normal));
+            }
+            else
+            {
+                VFXManager.Instance.Play(VFXType.EnemyHit,hit.point,Quaternion.LookRotation(hit.normal));
+            }
+            
 
             Runner.Despawn(Object);
             return;

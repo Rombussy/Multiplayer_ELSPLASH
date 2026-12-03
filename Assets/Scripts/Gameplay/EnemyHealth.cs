@@ -76,6 +76,9 @@ public class EnemyHealth : NetworkBehaviour, IDamageable
 
         Rpc_PlayDeath();
 
+        // Death VFX: offset up so it spawns at the body center, not the feet
+        VFXManager.Instance?.Play(VFXType.EnemyDeath, transform.position + Vector3.up, Quaternion.identity);
+
         if (WaveManager.Instance != null)
             WaveManager.Instance.NotifyEnemyKilled(Object);
     }
